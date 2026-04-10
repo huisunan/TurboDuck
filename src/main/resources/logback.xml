@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+    <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+    <property name="LOG_FILE_DIR" value="${LOG_FILE_DIR:-logs}"/>
+    <property name="LOG_FILE_PATH" value="${LOG_FILE_DIR}/spring-boot.log"/>
+
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>${LOG_FILE_PATH}</file>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger - %msg%n</pattern>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>${LOG_FILE_DIR}/archive/spring-boot.%d{yyyy-MM-dd}.%i.log.gz</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>14</maxHistory>
+            <totalSizeCap>200MB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <logger name="io.github.hsn.turboduck.flow.bootstrap.PublishedFlowStartupLoader" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.runtime.IntegrationFlowManagedFlowRegistry" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.runtime.PublishedFlowCompiler" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.runtime.protocol.amqp.AmqpSourceRuntimeFactory" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.importing.FlowImportService" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.application.FlowPublishService" level="DEBUG"/>
+    <logger name="io.github.hsn.turboduck.flow.application.FlowLifecycleService" level="DEBUG"/>
+
+    <root level="INFO">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="FILE"/>
+    </root>
+</configuration>
