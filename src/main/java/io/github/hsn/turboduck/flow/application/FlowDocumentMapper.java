@@ -16,13 +16,13 @@ public class FlowDocumentMapper {
 
     public FlowDocument read(String json) throws Exception {
         JsonNode root = jsonMapper.readTree(json);
-        if (root.isTextual()) {
-            return jsonMapper.readValue(root.textValue(), FlowDocument.class);
+        if (root.isString()) {
+            return jsonMapper.readValue(root.stringValue(), FlowDocument.class);
         }
         return jsonMapper.treeToValue(root, FlowDocument.class);
     }
 
-    public String write(FlowDocument document) throws Exception {
+    public String write(FlowDocument document) {
         return jsonMapper.writeValueAsString(document);
     }
 }
